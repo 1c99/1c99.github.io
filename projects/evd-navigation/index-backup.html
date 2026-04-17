@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVD Surgical Navigation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/notion.css" />
+  </head>
+
+  <body>
+    <!-- ════════════════════════════════════════════════════════
+         HERO
+         ════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <a class="back-link-hero" href="../../index.html#experience">&larr; Back to Portfolio</a>
+      <h1>3D FaceLandmark &amp; AR Registration</h1>
+      <p class="subtitle">EVD Surgical Navigation System</p>
+      <div class="meta">
+        <span>Medical IP &middot; Seoul, South Korea</span>
+        <span>Nov 2023 &ndash; Present</span>
+        <span>2 Patents Filed</span>
+      </div>
+      <div class="hero-duo">
+        <div class="hero-duo-item">
+          <img
+            src="assets/evd-procedure.png"
+            alt="EVD procedure illustration showing catheter trajectory through skull to Foramen of Monro with anatomical landmarks"
+          />
+        </div>
+        <div class="hero-duo-item">
+          <img
+            src="assets/evd-hero-facemesh.png"
+            alt="Face Mesh with green landmark dots and depth map heatmap visualization"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         OVERVIEW
+         ════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="text-col">
+        <h2>Overview</h2>
+        <p>
+          External Ventricular Drainage (EVD) is a critical neurosurgical
+          procedure requiring precise catheter placement. This system uses
+          AR-assisted navigation to register preoperative CT scans to the
+          patient&rsquo;s actual anatomy in real-time, helping surgeons
+          accurately position the drainage catheter.
+        </p>
+        <div class="tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">ICP</span>
+          <span class="tag">Kabsch</span>
+          <span class="tag">ARKit</span>
+          <span class="tag">iOS</span>
+          <span class="tag">MediaPipe</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         METRICS BANNER
+         ════════════════════════════════════════════════════════ -->
+    <section class="metrics-banner">
+      <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr)">
+        <div class="metric-card">
+          <div class="number">1.8mm</div>
+          <div class="label">Registration Error</div>
+        </div>
+        <div class="metric-card">
+          <div class="number small">ISO</div>
+          <div class="label">Standards Compliant</div>
+        </div>
+        <div class="metric-card">
+          <div class="number small">MFDS</div>
+          <div class="label">Filing Prepared</div>
+        </div>
+        <div class="metric-card">
+          <div class="number">2</div>
+          <div class="label">Patents Filed</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ════════════════════════════════════════════════════════
+         3D LANDMARK EXTRACTION
+         ════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="text-col">
+        <h2>3D Facial Landmark Extraction</h2>
+        <p>
+          The FaceLandmark approach originated from a related 3D medical
+          visualization project, where I handled visualization, quality
+          assurance, and data management for CT-reconstructed head meshes.
+          Working with these 3D models led to developing a markerless landmark
+          extraction pipeline that was later integrated into the EVD navigation
+          system.
+        </p>
+      </div>
+
+      <div class="text-col">
+        <figure class="content-image-wrap">
+          <img
+            class="content-image"
+            src="assets/evd-ct-overlay.png"
+            alt="CT skull overlay with semi-transparent skin showing bone structure and landmark registration from 8 viewing angles"
+          />
+          <figcaption>
+            CT-to-Surface Overlay &mdash; Skull Structure with Landmark
+            Registration
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="text-col">
+        <p>
+          Building on this experience, I led the development of a markerless
+          pipeline that automatically identifies anatomical landmarks from head
+          CT scans, combining 2D facial landmark detection with ray tracing for
+          3D reconstruction. In the OR, a two-stage registration aligns
+          preoperative landmarks to the live patient: Kabsch (SVD) for coarse
+          alignment, then ICP (point-to-plane) for sub-millimeter refinement.
+        </p>
+      </div>
+
+      <div class="wide-col">
+        <figure class="diagram">
+          <img
+            src="assets/evd-workflow.svg"
+            alt="EVD Clinical Workflow: Preoperative (CT Scan → Skin Segmentation → 3D FaceLandmarks) and Intraoperative (iPad LiDAR → 2D FaceLandmarks → Kabsch + ICP Registration → AR-Guided EVD Navigation)"
+          />
+          <figcaption>
+            EVD Clinical Workflow &mdash; Preoperative to Intraoperative
+          </figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ════════════════════════════════════════════════════════
+         ISO PHANTOM VALIDATION
+         ════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="text-col">
+        <h2>ISO Phantom Validation</h2>
+        <p>
+          Accuracy was validated against an ISO-defined phantom model with
+          physically measured ground truth coordinates. The ground truth
+          required precise manual measurement of landmark positions on the
+          phantom &mdash; a painstaking process repeated across multiple trials
+          for statistical significance. The system achieved FRE &lt; 2mm on
+          100% of test cases, meeting the regulatory threshold for MFDS
+          submission.
+        </p>
+      </div>
+
+      <div class="wide-col">
+        <figure class="content-image-wrap">
+          <img
+            class="content-image chart-image"
+            src="assets/evd-registration-error.png"
+            alt="Registration Error Distribution boxplot: X, Y, Z, Euclidean, and FRE components all below 2mm threshold"
+          />
+          <figcaption>
+            Registration Error Distribution &mdash; All Components Below 2mm
+            Threshold
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ════════════════════════════════════════════════════════
+         KEY CHALLENGES
+         ════════════════════════════════════════════════════════ -->
+    <section class="section">
+      <div class="text-col">
+        <h2>Key Challenges Solved</h2>
+        <div class="challenges">
+          <div class="challenge-card">
+            <div class="title">Coordinate Alignment</div>
+            <div class="desc">
+              CT scanner and iPad LiDAR use different coordinate systems &mdash;
+              unified into a common reference frame.
+            </div>
+          </div>
+          <div class="challenge-card">
+            <div class="title">LiDAR Noise</div>
+            <div class="desc">
+              Point cloud outliers filtered via Z-score method (threshold 2.0)
+              for clean surface reconstruction.
+            </div>
+          </div>
+          <div class="challenge-card">
+            <div class="title">Scale Differences</div>
+            <div class="desc">
+              Medical STL files and LiDAR scans normalized to a common scale for
+              accurate overlay.
+            </div>
+          </div>
+          <div class="challenge-card">
+            <div class="title">Correspondence</div>
+            <div class="desc">
+              Automatic landmark matching between source CT and target patient
+              anatomy.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="../../js/notion.js"></script>
+  </body>
+</html>
